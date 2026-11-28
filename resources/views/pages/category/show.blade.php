@@ -5,6 +5,10 @@
     <h1>Daftar Kategori</h1>
     <hr>
 
+    <a href="{{ route('category.create') }}" class="btn btn-primary mb-3">
+        Tambah Kategori
+    </a>
+
     @if (session('message'))
         <div class="alert alert-success">
             {{ session('message') }}

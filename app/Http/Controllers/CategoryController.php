@@ -7,9 +7,6 @@ use App\Models\CategoryProduct;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $kategori = CategoryProduct::paginate(10);
@@ -19,33 +16,31 @@ class CategoryController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('pages.category.addCategory');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'category_name' => 'required|string|max:255',
+            'description' => 'nullable|string'
+        ]);
+
+        CategoryProduct::create([
+            'category_name' => $request->category_name,
+            'description' => $request->description
+        ]);
+
+        return redirect('/category')->with('message', 'Data Kategori Berhasil Ditambahkan');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
         $kategori = CategoryProduct::findOrFail($id);
@@ -55,9 +50,6 @@ class CategoryController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
         $request->validate([
@@ -75,9 +67,6 @@ class CategoryController extends Controller
         return redirect('/category')->with('message', 'Data Kategori Berhasil Diperbarui');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         CategoryProduct::findOrFail($id)->delete();
