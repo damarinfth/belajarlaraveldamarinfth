@@ -1,4 +1,3 @@
-
 @extends('layouts.master')
 
 @section('content')
@@ -11,8 +10,8 @@
         </div>
 
         <div class="card-body">
-            <p><strong>Nama:</strong> Muhammad Damar Infithaar Syahdan</p>
-            <p><strong>Email:</strong> damar.infithaar@gmail.com</p>
+            <p><strong>Nama:</strong> MUNGKEENTOKOMAKANAN</p>
+            <p><strong>Email:</strong> mungkeeninitokomakanan@gmail.com</p>
             <p><strong>Nomor Telepon:</strong> 081234567890</p>
             <p><strong>Alamat:</strong> Jl. Raya Kampus Unjang No. 100, Bandung, Jawa Barat</p>
         </div>

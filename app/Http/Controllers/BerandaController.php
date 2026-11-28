@@ -6,7 +6,7 @@ class BerandaController extends Controller
 {
     public function index()
     {
-        $nama = 'Damar Infithaar';
+        $nama = 'Jon';
 
         return view('pages.beranda', [
             'nama' => $nama
